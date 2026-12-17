@@ -1174,6 +1174,40 @@ export const INDUSTRY_SECTORS: IndustrySectorDetail[] = [
     ],
     primaryService: "digital-marketing-strategy",
   },
+  {
+    label: "SaaS Startups & Tech Platforms",
+    iconName: "zap",
+    summary:
+      "High-velocity Next.js product marketing sites, interactive calculators, and conversion funnels built to turn trial signups into recurring revenue.",
+    webStack: [
+      "Next.js Product & Docs Websites",
+      "Interactive ROI & Pricing Tools",
+      "Subscription Onboarding Funnels",
+    ],
+    growthStack: [
+      "High-Intent SaaS SEO",
+      "Search & Retargeting Campaigns",
+      "Product Brand Positioning",
+    ],
+    primaryService: "website-design-development",
+  },
+  {
+    label: "POS, Retail & Logistics Enterprises",
+    iconName: "building",
+    summary:
+      "Enterprise web portals, multi-branch digital catalogs, and B2B lead generation engines tailored for POS, ERP, and supply-chain operators.",
+    webStack: [
+      "Enterprise Service & Demo Portals",
+      "Multi-Branch Location Architecture",
+      "CRM & Lead Routing Workflows",
+    ],
+    growthStack: [
+      "B2B Search & LinkedIn Demand",
+      "Technical & Local SEO",
+      "Sales Enablement Collateral",
+    ],
+    primaryService: "digital-marketing-strategy",
+  },
 ];
 
 export const VISION_SLIDES: VisionSlide[] = [

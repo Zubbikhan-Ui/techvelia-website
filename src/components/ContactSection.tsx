@@ -245,7 +245,7 @@ export function ContactSection({
                 className={fieldClass}
                 aria-label="Select Web or Marketing Service"
               >
-                <option value="">Select Primary Service Needed</option>
+                <option value="">Select a Service</option>
                 <optgroup label="Web Development & Portals">
                   <option value="Website Design & Development">
                     Custom Website Design &amp; Development
