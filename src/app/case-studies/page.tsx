@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +8,7 @@ import { ArrowRightIcon, ChevronRightIcon } from "@/components/Icons";
 import { CASE_STUDIES, SERVICES } from "@/data/marketing";
 
 export const metadata: Metadata = {
+  ...pageSeo("/case-studies"),
   title: "Web & Growth Case Studies — Next.js, WordPress, LMS & SEO",
   description:
     "Explore Techvelia Marketing's web development and growth blueprints across Next.js multi-page sites, lean WordPress & Elementor builds, LMS portals, Technical SEO, and CRO landing funnels.",

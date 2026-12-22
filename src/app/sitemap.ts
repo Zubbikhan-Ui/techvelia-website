@@ -1,8 +1,9 @@
+import { SITE_ORIGIN } from "@/lib/site-url";
 import type { MetadataRoute } from "next";
 import { ALL_SERVICE_SLUGS, ARTICLES } from "@/data/marketing";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://techvelia.com";
+  const baseUrl = SITE_ORIGIN;
 
   const staticRoutes = [
     "",
@@ -13,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/insights",
     "/contact",
   ].map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: new URL(route || "/", baseUrl).toString(),
     changeFrequency: "weekly" as const,
     priority: route === "" ? 1.0 : 0.85,
   }));

@@ -1,48 +1,67 @@
 import { NextResponse } from "next/server";
+import { field, providerFetch, readForm, validEmail } from "@/lib/form-integrations";
+
+const fallback = "We couldn't save your inquiry. Please email hello@techvelia.com.";
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const name = String(body?.name ?? "").trim();
-    const email = String(body?.email ?? "").trim();
-    const service = String(body?.service ?? "").trim();
-    const company = String(body?.company ?? "").trim();
-    const message = String(body?.message ?? "").trim();
+  let body;
+  try { body = await readForm(request); }
+  catch { return NextResponse.json({ ok: false, error: "Invalid inquiry." }, { status: 400 }); }
 
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "Please fill in your name, email, and project details.",
-        },
-        { status: 400 }
-      );
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json(
-        { ok: false, error: "Please enter a valid work email address." },
-        { status: 400 }
-      );
-    }
-
-    // Hook point for Resend, SMTP, Slack, or CRM webhook in production
-    console.info("[Techvelia Contact Inquiry]", {
-      name,
-      email,
-      service: service || "General Inquiry",
-      company,
-      receivedAt: new Date().toISOString(),
-    });
-
-    return NextResponse.json({
-      ok: true,
-      message: `Thank you, ${name}! Our Techvelia team received your request regarding ${service || "your inquiry"}.`,
-    });
-  } catch {
-    return NextResponse.json(
-      { ok: false, error: "Unable to process request. Please try again." },
-      { status: 500 }
-    );
+  const name = field(body, "name");
+  const email = field(body, "email");
+  const service = field(body, "service");
+  const website = field(body, "company");
+  const message = field(body, "message");
+  if (!name || name.length > 240 || !validEmail(email) || service.length > 240 ||
+      website.length > 240 || !message || message.length > 8000) {
+    return NextResponse.json({ ok: false, error: "Enter a valid name, email, and project description." }, { status: 400 });
   }
+
+  const crmOrigin = process.env.TECHVELIA_CRM_ORIGIN;
+  const crmKey = process.env.TECHVELIA_WEBSITE_CRM_API_KEY;
+  if (!crmOrigin || !crmKey) {
+    return NextResponse.json({ ok: false, error: fallback }, { status: 503 });
+  }
+
+  const leadPayload = {
+    name,
+    division: "Techvelia Marketing",
+    interest: service || "Website inquiry",
+    stage: "New",
+    notes: [`Source: Techvelia website`, `Email: ${email}`, website && `Website / brand: ${website}`, "", message]
+      .join("\n"),
+  };
+  let leadId: string;
+  try {
+    const endpoint = new URL("/api/leads", crmOrigin).toString();
+    let response = await providerFetch(endpoint, crmKey, leadPayload);
+    // CRM returns a conflict before saving when another update wins.
+    if (response.status === 409) response = await providerFetch(endpoint, crmKey, leadPayload);
+    if (!response.ok) throw new Error(`CRM HTTP ${response.status}`);
+    const lead = await response.json();
+    if (typeof lead.id !== "string" || !/^LD-\d+$/.test(lead.id)) throw new Error("Invalid CRM confirmation");
+    leadId = lead.id;
+  } catch (error) {
+    console.error("Website inquiry CRM save failed", error instanceof Error ? error.message : "unknown");
+    return NextResponse.json({ ok: false, error: fallback }, { status: 502 });
+  }
+
+  const notificationKey = process.env.RESEND_NOTIFICATION_API_KEY;
+  const from = process.env.TECHVELIA_CONTACT_FROM;
+  const to = process.env.TECHVELIA_CONTACT_TO?.split(",").map((address) => address.trim()).filter(Boolean);
+  try {
+    if (!notificationKey || !from || !to?.length) throw new Error("Notification settings missing");
+    const notification = await providerFetch("https://api.resend.com/emails", notificationKey, {
+      from, to, reply_to: email,
+      subject: `New Techvelia website inquiry · ${leadId}`,
+      text: `Lead: ${leadId}\nName: ${name}\nInterest: ${leadPayload.interest}\n\n${leadPayload.notes}`,
+    }, { "Idempotency-Key": `techvelia-website-lead-${leadId}` });
+    if (!notification.ok) throw new Error(`Email HTTP ${notification.status}`);
+  } catch (error) {
+    // The lead is durable. Asking the visitor to submit again would duplicate it.
+    console.error("Website inquiry notification failed", { leadId, error: error instanceof Error ? error.message : "unknown" });
+  }
+
+  return NextResponse.json({ ok: true, message: "Thanks! Your inquiry has been received." }, { status: 201 });
 }

@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
@@ -11,6 +12,7 @@ import {
 import { CORE_VALUES, INDUSTRY_SECTORS } from "@/data/marketing";
 
 export const metadata: Metadata = {
+  ...pageSeo("/industries"),
   title: "Industries We Build For — Custom Websites, WordPress, LMS & SEO",
   description:
     "See how Techvelia Marketing builds high-speed websites, storefronts, LMS portals, and SEO growth systems for e-commerce, academies, B2B firms, hospitality, clinics, and real estate.",

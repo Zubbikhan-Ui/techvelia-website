@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
@@ -8,6 +9,7 @@ import { VisionSection } from "@/components/VisionSection";
 import { ChevronRightIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
+  ...pageSeo("/about"),
   title: "About Techvelia Marketing — Web Development & Digital Growth Studio",
   description:
     "Meet Techvelia Marketing — a web development-led agency engineering high-speed Next.js websites, WordPress & Elementor platforms, LMS portals, Technical SEO, and conversion growth.",
