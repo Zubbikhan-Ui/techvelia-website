@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
@@ -7,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { CONTACT_FAQS } from "@/data/marketing";
 
 export const metadata: Metadata = {
+  ...pageSeo("/contact"),
   title: "Contact Techvelia Marketing — Free Web & Growth Audit",
   description:
     "Start your custom website, WordPress/Elementor build, LMS portal, or Technical SEO project with Techvelia Marketing. Request a free website speed & conversion audit.",

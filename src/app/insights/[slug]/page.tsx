@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,13 +23,14 @@ export async function generateMetadata({
   if (!article) return { title: "Insight Not Found" };
 
   return {
+    ...pageSeo(`/insights/${article.slug}`),
     title: article.title,
     description: article.desc,
     openGraph: {
       title: article.title,
       description: article.desc,
       type: "article",
-      url: `https://techvelia.com/insights/${article.slug}`,
+      url: `https://www.techvelia.com/insights/${article.slug}`,
     },
   };
 }
@@ -62,9 +64,9 @@ export default async function InsightDetailPage({
     publisher: {
       "@type": "Organization",
       name: "Techvelia Marketing",
-      url: "https://techvelia.com",
+      url: "https://www.techvelia.com",
     },
-    mainEntityOfPage: `https://techvelia.com/insights/${article.slug}`,
+    mainEntityOfPage: `https://www.techvelia.com/insights/${article.slug}`,
   };
 
   return (

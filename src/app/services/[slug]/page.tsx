@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -27,12 +28,13 @@ export async function generateMetadata({
   if (!service) return { title: "Service Not Found" };
 
   return {
+    ...pageSeo(`/services/${service.slug}`),
     title: service.seoTitle,
     description: service.seoDescription,
     openGraph: {
       title: service.seoTitle,
       description: service.seoDescription,
-      url: `https://techvelia.com/services/${service.slug}`,
+      url: `https://www.techvelia.com/services/${service.slug}`,
       type: "website",
     },
   };
@@ -67,10 +69,10 @@ export default async function ServiceDetailPage({
     provider: {
       "@type": "ProfessionalService",
       name: "Techvelia Marketing",
-      url: "https://techvelia.com",
+      url: "https://www.techvelia.com",
     },
     areaServed: "Worldwide",
-    url: `https://techvelia.com/services/${service.slug}`,
+    url: `https://www.techvelia.com/services/${service.slug}`,
   };
 
   const faqSchema = {

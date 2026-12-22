@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { DM_Sans, Kumbh_Sans, Outfit } from "next/font/google";
 import "./globals.css";
@@ -29,7 +30,7 @@ const kumbhSans = Kumbh_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://techvelia.com"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default:
       "Techvelia — Built for Business. Designed for Growth. | Digital Platforms, Web & Growth",
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
     description:
       "Intelligent digital platforms, powerful websites, LMS portals, Technical SEO & performance growth solutions engineered for modern businesses.",
     type: "website",
-    url: "https://techvelia.com/",
+    url: SITE_ORIGIN,
     siteName: "Techvelia",
   },
 };
@@ -65,7 +66,7 @@ const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: "Techvelia",
-  url: "https://techvelia.com",
+  url: SITE_ORIGIN,
   email: "hello@techvelia.com",
   slogan: "Built for Business. Designed for Growth.",
   description:

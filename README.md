@@ -73,3 +73,21 @@ techvelia-next/
         ├── Footer.tsx                  # Pre-footer CTA banner + newsletter -> /api/newsletter
         └── DetailModal.tsx             # Accessible solution detail modal
 ```
+
+## Website forms in Vercel
+
+Set these server-only variables on the **website** project. Use isolated CRM and Resend settings for Preview verification. Do not prefix credentials with NEXT_PUBLIC.
+
+| Variable | Purpose |
+| --- | --- |
+| TECHVELIA_CRM_ORIGIN | Origin of the target CRM, for example https://techveliacrm.vercel.app |
+| TECHVELIA_WEBSITE_CRM_API_KEY | Credential authorized to create a lead through POST /api/leads. The current CRM uses its shared server API key for this route. |
+| RESEND_NOTIFICATION_API_KEY | Resend API key with permission to send from the verified sender domain |
+| TECHVELIA_CONTACT_FROM | Verified sender email or display name and email |
+| TECHVELIA_CONTACT_TO | Comma-separated internal recipient email addresses |
+| RESEND_NEWSLETTER_API_KEY | Resend API key with access to contacts and segments |
+| RESEND_NEWSLETTER_SEGMENT_ID | Destination newsletter segment ID |
+
+The contact form stores a lead in Leads & Revenue before acknowledging the submission. If notification delivery fails after the lead saves, check Vercel Runtime Logs for the lead ID and inspect the CRM. The visitor does not need to resubmit. Newsletter signup is confirmed only once Resend accepts the subscription or segment membership. An existing global opt-out is respected.
+
+Before production rollout, verify an isolated submission appears in the CRM and reaches the approved test inbox. Verify a newsletter test address appears in the test segment. Then check the production homepage and several service and insight pages for self-referencing canonical URLs, and confirm the sitemap and robots file use the www domain.

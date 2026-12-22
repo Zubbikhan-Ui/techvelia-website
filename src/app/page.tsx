@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/site-url";
 import React from "react";
 import { HeroSection } from "@/components/HeroSection";
 import { SolutionsSection } from "@/components/SolutionsSection";
@@ -9,6 +10,8 @@ import { ValuesIndustriesSection } from "@/components/ValuesIndustriesSection";
 import { VisionSection } from "@/components/VisionSection";
 import { ContactSection } from "@/components/ContactSection";
 import { InsightsSection } from "@/components/InsightsSection";
+
+export const metadata = pageSeo("/");
 
 export default function HomePage() {
   return (

@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +9,7 @@ import { ArrowRightIcon, ChevronRightIcon, ServiceIcon } from "@/components/Icon
 import { ALL_SERVICES } from "@/data/marketing";
 
 export const metadata: Metadata = {
+  ...pageSeo("/services"),
   title: "Web Development, WordPress, LMS & Digital Growth Services",
   description:
     "Explore all 9 Techvelia Marketing services led by Custom Web Development, Next.js, WordPress & Elementor, LMS Portals, Technical & Local SEO, CRO, UI/UX Branding & Paid Ads.",
