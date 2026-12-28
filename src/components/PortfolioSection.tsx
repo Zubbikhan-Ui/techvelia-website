@@ -1,11 +1,12 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { HOME_PROJECTS } from "@/data/home-projects";
+import { PROJECTS } from "@/data/home-projects";
 import { ScrollReveal } from "./ScrollReveal";
 import { ChevronRightIcon } from "./Icons";
 
-export function PortfolioSection() {
+export function PortfolioSection({ showAll = false }: { showAll?: boolean }) {
+  const projects = showAll ? PROJECTS : PROJECTS.slice(0, 6);
   return (
     <section
       id="case-studies"
@@ -13,7 +14,7 @@ export function PortfolioSection() {
     >
       <div className="tv-container">
         <ScrollReveal className="max-w-[740px] mx-auto text-center mb-[52px]">
-          <div className="tv-eyebrow tv-eyebrow--center">Selected Work</div>
+          <div className="tv-eyebrow tv-eyebrow--center">{showAll ? "Project Portfolio" : "Selected Work"}</div>
           <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.15] tracking-[-0.02em] text-tv-heading">
             Digital Platforms, Websites &amp;
             <br />
@@ -22,7 +23,7 @@ export function PortfolioSection() {
         </ScrollReveal>
 
         <div className="grid grid-cols-3 max-[960px]:grid-cols-2 max-[640px]:grid-cols-1 gap-7 items-start">
-          {HOME_PROJECTS.map((item, idx) => {
+          {projects.map((item, idx) => {
             const isStaggered = idx === 1 || idx === 4;
             const isTall = item.variant === "tall";
             const isFeatured = item.variant === "featured";
@@ -33,7 +34,10 @@ export function PortfolioSection() {
                 className={isStaggered ? "min-[961px]:translate-y-6" : ""}
               >
                 <Link
-                  href={item.href}
+                  href={`/projects/${item.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${item.title} project details (opens in a new tab)`}
                   className={`group block relative rounded-[26px] overflow-hidden bg-tv-navy cursor-pointer shadow-card before:content-[''] before:absolute before:inset-0 before:bg-gradient-to-t before:from-tv-navy/75 before:via-tv-navy/10 before:to-transparent before:z-[1] ${
                     isTall ? "h-[430px]" : "h-[370px]"
                   }`}
@@ -105,14 +109,14 @@ export function PortfolioSection() {
           })}
         </div>
 
-        <div className="mt-14 text-center">
-          <Link href="/case-studies" className="tv-btn-pill">
-            View All Web &amp; Growth Work
+        {!showAll && <div className="mt-14 text-center">
+          <Link href="/projects" className="tv-btn-pill">
+            View All Projects
             <span className="tv-btn-pill__icon">
               <ChevronRightIcon />
             </span>
           </Link>
-        </div>
+        </div>}
       </div>
     </section>
   );

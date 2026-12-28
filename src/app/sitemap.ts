@@ -1,3 +1,4 @@
+import { PROJECTS } from "@/data/home-projects";
 import { SITE_ORIGIN } from "@/lib/site-url";
 import type { MetadataRoute } from "next";
 import { ALL_SERVICE_SLUGS, ARTICLES } from "@/data/marketing";
@@ -9,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/services",
     "/case-studies",
+    "/projects",
     "/industries",
     "/about",
     "/insights",
@@ -31,5 +33,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...articleRoutes];
+  const projectRoutes = PROJECTS.map(({ slug }) => ({
+    url: `${baseUrl}/projects/${slug}`,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...articleRoutes, ...projectRoutes];
 }
