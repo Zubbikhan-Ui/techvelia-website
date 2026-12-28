@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CASE_STUDIES } from "@/data/marketing";
+import { HOME_PROJECTS } from "@/data/home-projects";
 import { ScrollReveal } from "./ScrollReveal";
 import { ChevronRightIcon } from "./Icons";
 
@@ -22,7 +22,7 @@ export function PortfolioSection() {
         </ScrollReveal>
 
         <div className="grid grid-cols-3 max-[960px]:grid-cols-2 max-[640px]:grid-cols-1 gap-7 items-start">
-          {CASE_STUDIES.map((item, idx) => {
+          {HOME_PROJECTS.map((item, idx) => {
             const isStaggered = idx === 1 || idx === 4;
             const isTall = item.variant === "tall";
             const isFeatured = item.variant === "featured";
@@ -33,7 +33,7 @@ export function PortfolioSection() {
                 className={isStaggered ? "min-[961px]:translate-y-6" : ""}
               >
                 <Link
-                  href={`/case-studies#${item.slug}`}
+                  href={item.href}
                   className={`group block relative rounded-[26px] overflow-hidden bg-tv-navy cursor-pointer shadow-card before:content-[''] before:absolute before:inset-0 before:bg-gradient-to-t before:from-tv-navy/75 before:via-tv-navy/10 before:to-transparent before:z-[1] ${
                     isTall ? "h-[430px]" : "h-[370px]"
                   }`}
@@ -48,7 +48,7 @@ export function PortfolioSection() {
                   />
 
                   <span className="absolute top-4 left-4 z-[2] bg-tv-navy/85 backdrop-blur-sm text-white text-[0.72rem] font-bold uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-full border border-white/15">
-                    {item.headlineMetric}
+                    {item.badge}
                   </span>
 
                   <div
