@@ -3,11 +3,14 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import {
   SERVICES,
+  type ServiceCategory,
   type ServiceDetail,
   type ServiceSlug,
 } from "@/data/marketing";
 
 interface SiteContextValue {
+  serviceCategory: ServiceCategory;
+  setServiceCategory: (category: ServiceCategory) => void;
   activeModal: ServiceDetail | null;
   openServiceModal: (slug: ServiceSlug) => void;
   closeModal: () => void;
@@ -21,6 +24,8 @@ interface SiteContextValue {
 const SiteContext = createContext<SiteContextValue | null>(null);
 
 export function SiteProvider({ children }: { children: React.ReactNode }) {
+  const [serviceCategory, setServiceCategory] =
+    useState<ServiceCategory>("all");
   const [activeModal, setActiveModal] = useState<ServiceDetail | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedService, setSelectedService] = useState("");
@@ -62,6 +67,8 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   return (
     <SiteContext.Provider
       value={{
+        serviceCategory,
+        setServiceCategory,
         activeModal,
         openServiceModal,
         closeModal,
