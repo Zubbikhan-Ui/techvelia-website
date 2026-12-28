@@ -73,7 +73,7 @@ export function ContactSection({
           type: "success",
           text:
             data.message ||
-            `Thank you, ${name.trim()}! Our Techvelia Marketing team received your audit request.`,
+            `Thank you, ${name.trim()}! Our Techvelia Marketing team received your project inquiry.`,
         });
         setName("");
         setEmail("");
@@ -119,16 +119,14 @@ export function ContactSection({
               standalone ? "text-tv-heading" : "text-white"
             }`}
           >
-            Let&apos;s Build Smarter Digital Platforms Together
+            Tell us about your project
           </h2>
           <p
             className={`mt-4 text-[1.05rem] ${
               standalone ? "text-tv-body" : "text-white/76"
             }`}
           >
-            Share your website, portal, or growth goals and our team will
-            prepare actionable UX, Core Web Vitals (LCP, INP, CLS), Technical
-            SEO, and conversion recommendations.
+            Share what you want to build or improve, and we’ll get back to you about next steps.
           </p>
 
           <div className="grid gap-6 mt-[38px]">
@@ -207,7 +205,7 @@ export function ContactSection({
             Techvelia Marketing
           </div>
           <h3 className="font-display text-[2rem] font-bold text-tv-heading mb-[26px]">
-            Request a Free Web &amp; Growth Audit
+            Start a Project
           </h3>
 
           <form
@@ -217,88 +215,104 @@ export function ContactSection({
             noValidate
           >
             <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-4">
-              <input
-                type="text"
-                id="contactName"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className={fieldClass}
-                placeholder="Your Full Name"
-                required
-              />
-              <input
-                type="email"
-                id="contactEmail"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className={fieldClass}
-                placeholder="Work Email Address"
-                required
-              />
+              <div className="grid gap-1.5">
+                <label htmlFor="contactName" className="text-sm font-semibold text-tv-heading">Full name (required)</label>
+                <input
+                  type="text"
+                  id="contactName"
+                  autoComplete="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className={fieldClass}
+                  placeholder="Your Full Name"
+                  required
+                />
+              </div>
+              <div className="grid gap-1.5">
+                <label htmlFor="contactEmail" className="text-sm font-semibold text-tv-heading">Work email (required)</label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className={fieldClass}
+                  placeholder="Work Email Address"
+                  required
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-4">
-              <select
-                id="contactService"
-                value={selectedService}
-                onChange={(e) => setSelectedService(e.target.value)}
-                className={fieldClass}
-                aria-label="Select Web or Marketing Service"
-              >
-                <option value="">Select a Service</option>
-                <optgroup label="Web Development & Portals">
-                  <option value="Website Design & Development">
-                    Custom Website Design &amp; Development
-                  </option>
-                  <option value="WordPress & Elementor">
-                    WordPress &amp; Elementor Pro Builds
-                  </option>
-                  <option value="LMS & E-Learning">
-                    LMS &amp; E-Learning Web Portals
-                  </option>
-                </optgroup>
-                <optgroup label="SEO, Strategy & Traffic">
-                  <option value="Search Engine Optimization (SEO)">
-                    Technical &amp; Local SEO
-                  </option>
-                  <option value="Digital Marketing Strategy">
-                    Web Strategy &amp; Conversion CRO
-                  </option>
-                  <option value="Paid Advertising & PPC">
-                    Paid Ads &amp; Custom Landing Pages
-                  </option>
-                </optgroup>
-                <optgroup label="UI Design, Social & Web Care">
-                  <option value="Branding & Creative Design">
-                    Web UI Systems &amp; Brand Identity
-                  </option>
-                  <option value="Social Media Marketing">
-                    Social Media Marketing
-                  </option>
-                  <option value="Content & Digital Solutions">
-                    Web Copywriting &amp; Maintenance
-                  </option>
-                </optgroup>
-              </select>
+              <div className="grid gap-1.5">
+                <label htmlFor="contactService" className="text-sm font-semibold text-tv-heading">Service (optional)</label>
+                <select
+                  id="contactService"
+                  value={selectedService}
+                  onChange={(e) => setSelectedService(e.target.value)}
+                  className={fieldClass}
+                >
+                  <option value="">Select a Service</option>
+                  <optgroup label="Web Development & Portals">
+                    <option value="Website Design & Development">
+                      Custom Website Design &amp; Development
+                    </option>
+                    <option value="WordPress & Elementor">
+                      WordPress &amp; Elementor Pro Builds
+                    </option>
+                    <option value="LMS & E-Learning">
+                      LMS &amp; E-Learning Web Portals
+                    </option>
+                  </optgroup>
+                  <optgroup label="SEO, Strategy & Traffic">
+                    <option value="Search Engine Optimization (SEO)">
+                      Technical &amp; Local SEO
+                    </option>
+                    <option value="Digital Marketing Strategy">
+                      Web Strategy &amp; Conversion CRO
+                    </option>
+                    <option value="Paid Advertising & PPC">
+                      Paid Ads &amp; Custom Landing Pages
+                    </option>
+                  </optgroup>
+                  <optgroup label="UI Design, Social & Web Care">
+                    <option value="Branding & Creative Design">
+                      Web UI Systems &amp; Brand Identity
+                    </option>
+                    <option value="Social Media Marketing">
+                      Social Media Marketing
+                    </option>
+                    <option value="Content & Digital Solutions">
+                      Web Copywriting &amp; Maintenance
+                    </option>
+                  </optgroup>
+                </select>
+              </div>
 
-              <input
-                type="text"
-                id="contactCompany"
-                value={websiteUrl}
-                onChange={(e) => setWebsiteUrl(e.target.value)}
-                className={fieldClass}
-                placeholder="Current Website URL or Brand"
-              />
+              <div className="grid gap-1.5">
+                <label htmlFor="contactCompany" className="text-sm font-semibold text-tv-heading">Website or brand (optional)</label>
+                <input
+                  type="text"
+                  id="contactCompany"
+                  value={websiteUrl}
+                  onChange={(e) => setWebsiteUrl(e.target.value)}
+                  className={fieldClass}
+                  placeholder="Current Website URL or Brand"
+                />
+              </div>
             </div>
 
-            <textarea
-              id="contactMessage"
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className={`${fieldClass} min-h-[126px] resize-y`}
-              placeholder="Tell us what kind of website, WordPress build, LMS portal, or SEO/growth goals you have in mind..."
-              required
-            />
+            <div className="grid gap-1.5">
+              <label htmlFor="contactMessage" className="text-sm font-semibold text-tv-heading">Project details (required)</label>
+              <textarea
+                id="contactMessage"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className={`${fieldClass} min-h-[126px] resize-y`}
+                placeholder="Tell us what kind of website, WordPress build, LMS portal, or SEO/growth goals you have in mind..."
+                required
+              />
+            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 mt-1.5">
               <button
@@ -307,7 +321,7 @@ export function ContactSection({
                 disabled={submitting}
                 className="tv-btn-pill disabled:opacity-70"
               >
-                {submitting ? "Sending..." : "Request Free Web Audit"}
+                {submitting ? "Sending..." : "Send Project Inquiry"}
                 <span className="tv-btn-pill__icon">
                   <ChevronRightIcon />
                 </span>

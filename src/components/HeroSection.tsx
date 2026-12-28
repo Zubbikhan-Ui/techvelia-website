@@ -69,21 +69,15 @@ export function HeroSection() {
             <span>Designed for Growth.</span>
           </h1>
           <p>
-            Intelligent software, powerful websites and performance-driven
-            digital solutions for modern businesses.
+            We build websites and custom software, and help businesses grow through
+            SEO and paid advertising.
           </p>
           <div className="tv-hero-actions">
-            <Link className="tv-button tv-button-primary" href="/services">
-              Explore Our Solutions{" "}
-              <span className="tv-arrow" aria-hidden="true">
-                &#8599;
-              </span>
+            <Link className="tv-button tv-button-primary" href="/contact">
+              Start a Project <span className="tv-arrow" aria-hidden="true">&rarr;</span>
             </Link>
-            <Link className="tv-button tv-button-secondary" href="/contact">
-              Start a Project{" "}
-              <span className="tv-arrow" aria-hidden="true">
-                &rarr;
-              </span>
+            <Link className="tv-button tv-button-secondary" href="/services">
+              Explore Services <span className="tv-arrow" aria-hidden="true">&#8599;</span>
             </Link>
           </div>
         </div>
@@ -98,7 +92,7 @@ export function HeroSection() {
                 width={1254}
                 height={1254}
                 priority
-                sizes="(max-width: 480px) 360px, (max-width: 900px) 500px, 600px"
+                sizes="(max-width: 480px) 225px, (max-width: 900px) 500px, 600px"
                 className="tv-hero-logo"
               />
             </div>
