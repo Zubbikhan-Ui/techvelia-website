@@ -1,4 +1,33 @@
-const projects = [
+export type CaseStudyDetails = {
+  client?: string;
+  timeline?: string;
+  role?: string;
+  challenge?: string;
+  goals?: string[];
+  scope?: string[];
+  process?: Array<{ title: string; description: string }>;
+  technology?: string[];
+  clientQuote?: { text: string; attribution: string };
+  outcomes?: Array<{ metric: string; before: string; after: string; period: string; evidenceUrl?: string }>;
+  screenshots?: Array<{ src: string; alt: string; caption: string; width: number; height: number }>;
+};
+
+type ProjectRecord = {
+  slug: string;
+  title: string;
+  category: string;
+  badge: string;
+  href: string;
+  image: string;
+  variant: "featured" | "tall" | "default";
+  summary: string;
+  features: string[];
+  screenshotWidth?: number;
+  screenshotHeight?: number;
+  caseStudy?: CaseStudyDetails;
+};
+
+const projects: ProjectRecord[] = [
   { slug: "alif-estates", title: "Alif Estates", category: "Real Estate", badge: "Property Advisory", href: "https://alifestates.ae/", image: "alif-estates.png", screenshotWidth: 1899, screenshotHeight: 870, variant: "featured", summary: "Alif Estates presents Dubai property advisory services to buyers and investors.", features: ["Dedicated sections for advisory services and property developers", "Prominent consultation booking and contact paths"] },
   { slug: "gtg-learn", title: "GTG Learn", category: "Online Learning", badge: "Ongoing", href: "https://gtglearn.com/", image: "gtg-learn.png", screenshotWidth: 1918, screenshotHeight: 1215, variant: "tall", summary: "GTG Learn presents online courses and branded academies for schools and organisations.", features: ["Course discovery, student sign-in and an institutional enquiry path", "The platform showcases branded academies, video lessons, certificates and online payments"] },
   { slug: "gamified-lsd", title: "Gamified LSD", category: "Education", badge: "Gamified Learning", href: "https://gamifiedlsd.com/", image: "gamified-lsd.png", screenshotWidth: 1919, screenshotHeight: 1279, variant: "tall", summary: "Gamified LSD presents a life-skills programme for secondary students at Sekolah Henry Gurney.", features: ["English and Malay navigation, course discovery and student login", "The site presents choices, points, achievement badges and leaderboards as part of the learning experience"] },

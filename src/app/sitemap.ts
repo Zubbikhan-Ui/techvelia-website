@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/services",
     "/case-studies",
-    "/projects",
     "/industries",
     "/about",
     "/insights",
@@ -34,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const projectRoutes = PROJECTS.map(({ slug }) => ({
-    url: `${baseUrl}/projects/${slug}`,
+    url: `${baseUrl}/case-studies/${slug}`,
     priority: 0.8,
   }));
 

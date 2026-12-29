@@ -21,7 +21,7 @@ export function PortfolioSection({ showAll = false }: { showAll?: boolean }) {
     >
       <div className="tv-container">
         <ScrollReveal className="max-w-[740px] mx-auto text-center mb-[52px]">
-          <div className="tv-eyebrow tv-eyebrow--center">{showAll ? "Project Portfolio" : "Selected Work"}</div>
+          <div className="tv-eyebrow tv-eyebrow--center">{showAll ? "Case Study Portfolio" : "Selected Work"}</div>
           <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.15] tracking-[-0.02em] text-tv-heading">
             Digital Platforms, Websites &amp;
             <br />
@@ -34,12 +34,8 @@ export function PortfolioSection({ showAll = false }: { showAll?: boolean }) {
             const isStaggered = idx === 1 || idx === 4;
             const isTall = item.variant === "tall";
             const isFeatured = item.variant === "featured";
-            const illustrationFolder = showAll
-              ? (directoryIllustrations.has(item.slug) ? "directory" : null)
-              : "homepage";
-            const cardImage = illustrationFolder
-              ? `/assets/projects/${illustrationFolder}/${item.slug}.webp`
-              : item.image;
+            const illustrationFolder = directoryIllustrations.has(item.slug) ? "directory" : "homepage";
+            const cardImage = `/assets/projects/${illustrationFolder}/${item.slug}.webp`;
 
             return (
               <ScrollReveal
@@ -47,7 +43,7 @@ export function PortfolioSection({ showAll = false }: { showAll?: boolean }) {
                 className={isStaggered ? "min-[961px]:translate-y-6" : ""}
               >
                 <Link
-                  href={`/projects/${item.slug}`}
+                  href={`/case-studies/${item.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`View ${item.title} project details (opens in a new tab)`}
@@ -57,9 +53,9 @@ export function PortfolioSection({ showAll = false }: { showAll?: boolean }) {
                 >
                   <Image
                     src={cardImage}
-                    alt={illustrationFolder ? `${item.title} feature illustration` : item.imageAlt}
-                    width={illustrationFolder ? 960 : item.screenshotWidth}
-                    height={illustrationFolder ? 960 : item.screenshotHeight}
+                    alt={`${item.title} feature illustration`}
+                    width={960}
+                    height={960}
                     sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
                     className="w-full h-full object-cover transition-transform duration-600 group-hover:scale-107"
                   />
@@ -123,8 +119,8 @@ export function PortfolioSection({ showAll = false }: { showAll?: boolean }) {
         </div>
 
         {!showAll && <div className="mt-14 text-center">
-          <Link href="/projects" className="tv-btn-pill">
-            View All Projects
+          <Link href="/case-studies" className="tv-btn-pill">
+            View All Case Studies
             <span className="tv-btn-pill__icon">
               <ChevronRightIcon />
             </span>
