@@ -27,6 +27,7 @@ export function PortfolioSection({ showAll = false }: { showAll?: boolean }) {
             const isStaggered = idx === 1 || idx === 4;
             const isTall = item.variant === "tall";
             const isFeatured = item.variant === "featured";
+            const cardImage = showAll ? item.image : `/assets/projects/homepage/${item.slug}.webp`;
 
             return (
               <ScrollReveal
@@ -43,10 +44,10 @@ export function PortfolioSection({ showAll = false }: { showAll?: boolean }) {
                   }`}
                 >
                   <Image
-                    src={item.image}
-                    alt={item.imageAlt}
-                    width={1100}
-                    height={825}
+                    src={cardImage}
+                    alt={showAll ? item.imageAlt : `${item.title} feature illustration`}
+                    width={showAll ? item.screenshotWidth : 960}
+                    height={showAll ? item.screenshotHeight : 960}
                     sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
                     className="w-full h-full object-cover transition-transform duration-600 group-hover:scale-107"
                   />
