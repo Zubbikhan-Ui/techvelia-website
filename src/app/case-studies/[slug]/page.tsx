@@ -1,3 +1,4 @@
+import AlifStudy from "../AlifStudy";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,6 +24,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
   const project = PROJECTS.find((item) => item.slug === slug);
   if (!project) notFound();
+  if (slug === "alif-estates") return <AlifStudy />;
   const details = project.caseStudy;
   const facts = [
     ["Industry", project.category],
