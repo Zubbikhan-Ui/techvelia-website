@@ -86,6 +86,26 @@ export default function AlifStudy() {
   </div>
  </section>
 </div>
+<div className="night">
+  <section className="inner">
+    <span className="label">Project timeline</span>
+    <h2>From the first design to ongoing care</h2>
+    <div className="grid">
+      <article>
+        <h3>01 / Design approval</h3>
+        <p>We started from scratch and secured client approval for the design. The homepage pairs a Dubai skyline with a restrained gold palette. Two distinct actions let visitors explore the offering or book a consultation immediately.</p>
+      </article>
+      <article>
+        <h3>02 / WordPress build</h3>
+        <p>We translated the approved design into Elementor layouts. The developer directory groups properties by builder, while the services section groups advice by buyer need. Both paths lead to a conversation with Alif.</p>
+      </article>
+      <article>
+        <h3>03 / Launch and care</h3>
+        <p>We launched the public site and continue to manage it. The directory gives new developments a place alongside existing projects, while the journal keeps market commentary separate from property information.</p>
+      </article>
+    </div>
+  </section>
+</div>
 <div className="mist">
  <div className="inner">
   <section className="row">
@@ -149,7 +169,7 @@ export default function AlifStudy() {
     For example, choosing off-plan guidance opens a draft that already names the service. The buyer can add a budget or preferred area before sending it.
    </p>
    <p>
-    For broader questions, the contact page puts phone and WhatsApp options together.
+    For broader questions, visitors can call, use WhatsApp or leave their contact details and a message for an advisor. A separate referral link directs potential partners to their own sign-up route.
    </p>
    <a href="https://alifestates.ae/contact-us/" rel="noopener" target="_blank">
     View contact options ↗
@@ -217,6 +237,26 @@ export default function AlifStudy() {
    </figcaption>
   </figure>
  </div>
+</div>
+<div className="mist">
+  <section className="inner">
+    <span className="label">Search engine optimisation</span>
+    <h2>Helping search engines distinguish each page</h2>
+    <div className="grid">
+      <article>
+        <h3>Page titles and descriptions</h3>
+        <p>The homepage introduces Dubai brokerage and advisory services. The developer page describes the registry, while the contact page highlights ways to reach the Dubai office. Each has its own search title and summary.</p>
+      </article>
+      <article>
+        <h3>Canonical URLs and links</h3>
+        <p>The homepage links directly to individual developers such as Danube and Sobha. These links take buyers to the right section while the canonical URL identifies the directory as the main page for search engines.</p>
+      </article>
+      <article>
+        <h3>Structured data</h3>
+        <p>The homepage and contact page include JSON-LD alongside the visible content. This gives search engines a machine-readable description of the pages and their relationship to the business.</p>
+      </article>
+    </div>
+  </section>
 </div>
 <div className="night">
  <div className="inner">
