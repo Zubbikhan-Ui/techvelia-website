@@ -5,6 +5,13 @@ import { PROJECTS } from "@/data/home-projects";
 import { ScrollReveal } from "./ScrollReveal";
 import { ChevronRightIcon } from "./Icons";
 
+const directoryIllustrations = new Set([
+  "swift-key-and-lock",
+  "the-packet-academy",
+  "rik-joinery",
+  "reyan-electronics",
+]);
+
 export function PortfolioSection({ showAll = false }: { showAll?: boolean }) {
   const projects = showAll ? PROJECTS : PROJECTS.slice(0, 6);
   return (
@@ -27,7 +34,12 @@ export function PortfolioSection({ showAll = false }: { showAll?: boolean }) {
             const isStaggered = idx === 1 || idx === 4;
             const isTall = item.variant === "tall";
             const isFeatured = item.variant === "featured";
-            const cardImage = showAll ? item.image : `/assets/projects/homepage/${item.slug}.webp`;
+            const illustrationFolder = showAll
+              ? (directoryIllustrations.has(item.slug) ? "directory" : null)
+              : "homepage";
+            const cardImage = illustrationFolder
+              ? `/assets/projects/${illustrationFolder}/${item.slug}.webp`
+              : item.image;
 
             return (
               <ScrollReveal
@@ -45,9 +57,9 @@ export function PortfolioSection({ showAll = false }: { showAll?: boolean }) {
                 >
                   <Image
                     src={cardImage}
-                    alt={showAll ? item.imageAlt : `${item.title} feature illustration`}
-                    width={showAll ? item.screenshotWidth : 960}
-                    height={showAll ? item.screenshotHeight : 960}
+                    alt={illustrationFolder ? `${item.title} feature illustration` : item.imageAlt}
+                    width={illustrationFolder ? 960 : item.screenshotWidth}
+                    height={illustrationFolder ? 960 : item.screenshotHeight}
                     sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
                     className="w-full h-full object-cover transition-transform duration-600 group-hover:scale-107"
                   />
