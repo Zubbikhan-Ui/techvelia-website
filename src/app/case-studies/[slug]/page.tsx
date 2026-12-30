@@ -1,3 +1,4 @@
+import GtgStudy from "../GtgStudy";
 import AlifStudy from "../AlifStudy";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -25,6 +26,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const project = PROJECTS.find((item) => item.slug === slug);
   if (!project) notFound();
   if (slug === "alif-estates") return <AlifStudy />;
+  if (slug === "gtg-learn") return <GtgStudy />;
   const details = project.caseStudy;
   const facts = [
     ["Industry", project.category],

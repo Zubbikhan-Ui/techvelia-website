@@ -82,3 +82,12 @@
     dialog .spread { flex-direction:row; align-items:center }
   }
 }
+
+.alif.gtg {
+  .sky { background:linear-gradient(white,transparent 45%),url(/assets/projects/homepage/gtg-learn.webp) center/cover }
+  .laptop { width:min(60%,870px) }
+  .browser:before { content:"●  ●  ●　　gtglearn.com/courses/" }
+  .navy small { color:#acbede }
+  .mosaic button img { object-position:top center }
+  .mosaic>div:nth-child(2) img { object-position:center }
+}

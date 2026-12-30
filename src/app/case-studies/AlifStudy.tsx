@@ -1,7 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import AlifGallery from "./AlifGallery";
+import ProjectGallery from "./ProjectGallery";
 import "./alif.css";
+
+const views = [
+  ["/assets/projects/alif-estates.png", "Homepage"],
+  ["/assets/projects/alif/developers.jpg", "Danube development gallery"],
+  ["/assets/projects/alif/journal.jpg", "Market journal"],
+  ["/assets/projects/alif/phone.jpg", "Mobile developer directory"],
+  ["/assets/projects/alif/contact.jpg", "Mobile contact page"],
+  ["/assets/projects/alif/about.jpg", "About Alif"],
+  ["/assets/projects/alif/services.jpg", "Property services"],
+  ["/assets/projects/alif/sobha.jpg", "Sobha developments"],
+  ["/assets/projects/alif/partners.jpg", "Partner programme"],
+];
 
 const site = "https://alifestates.ae/";
 const seo = [
@@ -67,6 +79,6 @@ export default function AlifStudy() {
       <div className="split"><h2>Built for search</h2><p>From a search for the firm to a specific developer, each page gives visitors a clear route to relevant property advice.</p></div>
       <div className="columns">{seo.map(([title,copy]) => <div key={title}><h3>{title}</h3><p>{copy}</p></div>)}</div>
     </section>
-    <AlifGallery/>
+    <ProjectGallery title="Alif Properties" views={views}/>
   </article>;
 }
