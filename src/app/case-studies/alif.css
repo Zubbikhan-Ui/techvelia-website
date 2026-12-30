@@ -1,4 +1,6 @@
 .alif {
+  /* Reserve space for the shared footer banner's negative top margin. */
+  padding-bottom:78px;
   --accent: #004bfa;
   color: #010d24;
   background: white;
@@ -62,8 +64,6 @@
   dialog::backdrop { background:#020b20f5 }
   dialog img { width:100%; height:73dvh; object-fit:contain }
   dialog button { padding:12px }
-  .cta { background:var(--accent); color:white; padding:52px 0 }
-  .cta a { background:white; padding:14px 28px; border-radius:8px; white-space:nowrap }
   @media(max-width:760px) {
     .split,.intro .split,.feature { grid-template-columns:1fr; gap:28px }
     .intro .split>div,.brief p,.search .split p { border:0; padding:0 }

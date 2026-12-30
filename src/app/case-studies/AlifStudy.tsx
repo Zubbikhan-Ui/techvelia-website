@@ -68,6 +68,5 @@ export default function AlifStudy() {
       <div className="columns">{seo.map(([title,copy]) => <div key={title}><h3>{title}</h3><p>{copy}</p></div>)}</div>
     </section>
     <AlifGallery/>
-    <div className="cta"><div className="wrap spread"><h2>Have a project in mind?</h2><Link href="/contact">Let’s talk ↗</Link></div></div>
   </article>;
 }
