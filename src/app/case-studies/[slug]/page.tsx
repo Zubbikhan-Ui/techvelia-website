@@ -1,3 +1,5 @@
+import PortfolioStudy from "../PortfolioStudy";
+import { studies } from "../studies";
 import GtgStudy from "../GtgStudy";
 import AlifStudy from "../AlifStudy";
 import type { Metadata } from "next";
@@ -27,6 +29,7 @@ export default async function CaseStudyPage({ params }: Props) {
   if (!project) notFound();
   if (slug === "alif-estates") return <AlifStudy />;
   if (slug === "gtg-learn") return <GtgStudy />;
+  if (studies[slug]) return <PortfolioStudy project={project} />;
   const details = project.caseStudy;
   const facts = [
     ["Industry", project.category],

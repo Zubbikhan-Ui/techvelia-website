@@ -91,3 +91,20 @@
   .mosaic button img { object-position:top center }
   .mosaic>div:nth-child(2) img { object-position:center }
 }
+
+.alif.portfolio {
+  .intro h1 { font-size:clamp(42px,6vw,86px); overflow-wrap:anywhere }
+  .browser:before { content:"●  ●  ●　　" attr(data-domain) }
+  .laptop {width:min(72%,960px)}
+  .mosaic button img { object-position:top center }
+  .mosaic>div:nth-child(2) img {object-position:center}
+  .facts {flex-wrap:wrap}
+  #gallery {scroll-margin-top:100px}
+}
+.alif.game {
+  .phones {gap:4%;margin-bottom:0}
+  .phones img {border-radius:50% 50% 12px 12px;border:0;outline:0;object-fit:cover}
+  .phones img+img {transform:rotate(5deg)}
+  .navy small {display:block;margin-bottom:48px;color:#acbede}
+  .mosaic>div:nth-child(2) img {padding:0;object-fit:cover}
+}
