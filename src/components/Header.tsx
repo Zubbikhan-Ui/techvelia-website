@@ -30,6 +30,7 @@ const MOBILE_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
+  { href: "/technologies", label: "Technologies" },
   { href: "/industries", label: "Industries" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/insights", label: "Blogs" },
@@ -260,7 +261,9 @@ export function Header() {
 
                   <div className="mt-4 pt-3.5 border-t border-tv-navy/8 flex items-center justify-between px-2">
                     <span className="text-[0.82rem] text-tv-body">
-                      Need a high-speed website, WordPress build, or LMS portal?
+                      <Link href="/technologies" onClick={closeServicesMenu} className="font-display font-bold text-tv-blue hover:underline">
+                        Techvelia Technologies &rarr;
+                      </Link>
                     </span>
                     <Link
                       href="/services"

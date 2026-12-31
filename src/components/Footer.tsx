@@ -308,6 +308,9 @@ export function Footer() {
               >
                 Services
               </Link>
+              <Link href="/technologies" className="hover:text-white transition-colors">
+                Technologies
+              </Link>
               <Link
                 href="/case-studies"
                 className="hover:text-white transition-colors"

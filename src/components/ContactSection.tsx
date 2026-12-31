@@ -2,6 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { technologyServices } from "@/data/technologies";
 import { useSite } from "./SiteContext";
 import { ScrollReveal } from "./ScrollReveal";
 import { ChevronRightIcon } from "./Icons";
@@ -26,6 +27,7 @@ export function ContactSection({
   standalone?: boolean;
 }) {
   const { selectedService, setSelectedService } = useSite();
+  const isTechnology = technologyServices.some(item => item.title === selectedService);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
@@ -41,7 +43,7 @@ export function ContactSection({
     if (!name.trim() || !email.trim() || !message.trim()) {
       setFeedback({
         type: "error",
-        text: "Please fill in your name, email, and growth goals.",
+        text: "Please fill in your name, email, and project details.",
       });
       return;
     }
@@ -73,7 +75,7 @@ export function ContactSection({
           type: "success",
           text:
             data.message ||
-            `Thank you, ${name.trim()}! Our Techvelia Marketing team received your project inquiry.`,
+            `Thank you, ${name.trim()}! Our Techvelia team received your project inquiry.`,
         });
         setName("");
         setEmail("");
@@ -99,7 +101,7 @@ export function ContactSection({
       id="contact"
       className={
         standalone
-          ? "py-24 max-[960px]:py-16 bg-tv-surface"
+          ? "scroll-mt-20 py-24 max-[960px]:py-16 bg-tv-surface"
           : "tv-contact-bg py-24 max-[960px]:py-16 relative"
       }
     >
@@ -202,7 +204,7 @@ export function ContactSection({
           }`}
         >
           <div className="text-[0.82rem] font-bold uppercase tracking-[0.2em] text-tv-blue mb-1.5">
-            Techvelia Marketing
+            {isTechnology ? "Techvelia Technologies" : "Techvelia Marketing"}
           </div>
           <h3 className="font-display text-[2rem] font-bold text-tv-heading mb-[26px]">
             Start a Project
@@ -253,6 +255,11 @@ export function ContactSection({
                   className={fieldClass}
                 >
                   <option value="">Select a Service</option>
+                  <optgroup label="Techvelia Technologies">
+                    {technologyServices.map(({ title }) => (
+                      <option key={title} value={title}>{title}</option>
+                    ))}
+                  </optgroup>
                   <optgroup label="Web Development & Portals">
                     <option value="Website Design & Development">
                       Custom Website Design &amp; Development
@@ -309,7 +316,7 @@ export function ContactSection({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 className={`${fieldClass} min-h-[126px] resize-y`}
-                placeholder="Tell us what kind of website, WordPress build, LMS portal, or SEO/growth goals you have in mind..."
+                placeholder={isTechnology ? "Tell us about your workflow, team and locations..." : "Tell us about your website, LMS or growth goals..."}
                 required
               />
             </div>

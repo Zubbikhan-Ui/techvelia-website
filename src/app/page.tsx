@@ -1,4 +1,5 @@
 import { pageSeo } from "@/lib/site-url";
+import { TechnologiesSection } from "@/components/TechnologiesSection";
 import React from "react";
 import { HeroSection } from "@/components/HeroSection";
 import { SolutionsSection } from "@/components/SolutionsSection";
@@ -15,6 +16,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <SolutionsSection />
+      <TechnologiesSection />
       <PortfolioSection />
       <ProcessSection />
       <ValuesIndustriesSection />
