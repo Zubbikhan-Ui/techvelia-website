@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { AboutSection } from "@/components/AboutSection";
 import { ProcessSection } from "@/components/ProcessSection";
+import { TechnologiesSection } from "@/components/TechnologiesSection";
 import { WhyChooseSection } from "@/components/WhyChooseSection";
 import { VisionSection } from "@/components/VisionSection";
 import { ChevronRightIcon } from "@/components/Icons";
@@ -52,6 +53,7 @@ export default function AboutPage() {
       <AboutSection isStandalone />
       <ProcessSection />
       <div className="mt-24">
+        <TechnologiesSection />
         <WhyChooseSection />
       </div>
       <div className="pb-14 bg-white">
