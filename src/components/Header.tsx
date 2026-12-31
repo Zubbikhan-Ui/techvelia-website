@@ -103,7 +103,7 @@ export function Header() {
   };
 
   const getNavLinkClass = (active: boolean) =>
-    `inline-flex items-center gap-[5px] px-3.5 py-2.5 font-display text-[0.84rem] font-semibold tracking-[0.06em] uppercase rounded-full transition-colors ${
+    `inline-flex items-center gap-[5px] whitespace-nowrap px-3.5 max-[1360px]:px-2 max-[1240px]:px-1.5 py-2.5 font-display text-[0.84rem] max-[1240px]:text-xs font-semibold tracking-[0.06em] uppercase rounded-full transition-colors ${
       active
         ? isSticky
           ? "text-tv-blue"
@@ -127,7 +127,7 @@ export function Header() {
         }`}
       >
         <div
-          className={`w-full min-w-0 max-w-[1480px] mx-auto flex items-center justify-between gap-3 min-[1121px]:gap-6 transition-all duration-350 ${
+          className={`w-full min-w-0 max-w-[1480px] mx-auto flex items-center justify-between gap-3 min-[1361px]:gap-6 transition-all duration-350 ${
             isSticky
               ? "rounded-none bg-transparent border-transparent py-3.5 px-6 max-[640px]:px-4"
               : "rounded-full bg-tv-navy-2/72 border border-white/20 backdrop-blur-[14px] py-3 pr-[18px] pl-[26px] max-[640px]:px-4"
@@ -161,7 +161,7 @@ export function Header() {
           </Link>
 
           <nav
-            className="hidden min-[1121px]:flex items-center gap-1"
+            className="hidden min-[1121px]:flex items-center min-[1241px]:gap-1"
             aria-label="Main Navigation"
           >
             <Link href="/" className={getNavLinkClass(isActivePath("/"))}>
@@ -261,9 +261,7 @@ export function Header() {
 
                   <div className="mt-4 pt-3.5 border-t border-tv-navy/8 flex items-center justify-between px-2">
                     <span className="text-[0.82rem] text-tv-body">
-                      <Link href="/technologies" onClick={closeServicesMenu} className="font-display font-bold text-tv-blue hover:underline">
-                        Techvelia Technologies &rarr;
-                      </Link>
+                      Need a high-speed website, WordPress build, or LMS portal?
                     </span>
                     <Link
                       href="/services"
@@ -276,6 +274,13 @@ export function Header() {
                 </div>
               </div>
             </div>
+
+            <Link
+              href="/technologies"
+              className={getNavLinkClass(isActivePath("/technologies"))}
+            >
+              Technologies
+            </Link>
 
             <Link
               href="/industries"
