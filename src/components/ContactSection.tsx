@@ -3,6 +3,7 @@
 import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { technologyServices } from "@/data/technologies";
+import { phoneError, validPhone } from "@/lib/contact-phone";
 import { useSite } from "./SiteContext";
 import { ScrollReveal } from "./ScrollReveal";
 import { ChevronRightIcon } from "./Icons";
@@ -30,6 +31,8 @@ export function ContactSection({
   const isTechnology = technologyServices.some(item => item.title === selectedService);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [invalidPhone, setInvalidPhone] = useState(false);
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -40,6 +43,12 @@ export function ContactSection({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validPhone(phone)) {
+      setFeedback(null);
+      setInvalidPhone(true);
+      e.currentTarget.querySelector<HTMLInputElement>("#contactPhone")?.focus();
+      return;
+    }
     if (!name.trim() || !email.trim() || !message.trim()) {
       setFeedback({
         type: "error",
@@ -58,6 +67,7 @@ export function ContactSection({
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
+          phone: phone.trim(),
           service: selectedService,
           company: websiteUrl.trim(),
           message: message.trim(),
@@ -79,6 +89,7 @@ export function ContactSection({
         });
         setName("");
         setEmail("");
+        setPhone("");
         setWebsiteUrl("");
         setMessage("");
         setSelectedService("");
@@ -243,6 +254,30 @@ export function ContactSection({
                   required
                 />
               </div>
+            </div>
+
+            <div className="grid gap-1.5">
+              <label htmlFor="contactPhone" className="text-sm font-semibold text-tv-heading">
+                WhatsApp or mobile number (required)
+              </label>
+              <input
+                id="contactPhone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                required
+                maxLength={32}
+                value={phone}
+                onChange={(event) => {
+                  setPhone(event.target.value);
+                  setInvalidPhone(false);
+                }}
+                aria-invalid={invalidPhone}
+                aria-describedby={invalidPhone ? "contactPhoneError" : undefined}
+                className={fieldClass}
+                placeholder="Include your country code, e.g. +44 7700 900123"
+              />
+              {invalidPhone && <p id="contactPhoneError" role="alert" className="text-sm text-red-700">{phoneError}</p>}
             </div>
 
             <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-4">

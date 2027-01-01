@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { phoneError, validPhone } from "@/lib/contact-phone";
 import { field, providerFetch, readForm, validEmail } from "@/lib/form-integrations";
 
 const fallback = "We couldn't save your inquiry. Please email hello@techvelia.com.";
@@ -10,6 +11,10 @@ export async function POST(request: Request) {
 
   const name = field(body, "name");
   const email = field(body, "email");
+  const phone = field(body, "phone");
+  if (!validPhone(phone)) {
+    return NextResponse.json({ ok: false, error: phoneError }, { status: 400 });
+  }
   const service = field(body, "service");
   const website = field(body, "company");
   const message = field(body, "message");
@@ -29,7 +34,7 @@ export async function POST(request: Request) {
     division: "Techvelia Marketing",
     interest: service || "Website inquiry",
     stage: "New",
-    notes: [`Source: Techvelia website`, `Email: ${email}`, website && `Website / brand: ${website}`, "", message]
+    notes: [`Source: Techvelia website`, `Email: ${email}`, `WhatsApp / mobile: ${phone}`, website && `Website / brand: ${website}`, "", message]
       .join("\n"),
   };
   let leadId: string;
